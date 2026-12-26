@@ -4,7 +4,13 @@
 //   GET  /api/rsvp?action=lookup&name=Mark
 //   POST /api/rsvp  { "action": "lookup", "name": "Mark" }
 //   POST /api/rsvp  { "action": "submit", "name": "...", "mainStatus": "...", "guest2": "...", "status2": "...", "message": "..." }
-import { getGuestData, submitForm } from '../lib/rsvp.js';
+import { getGuestData as lookup, submitForm } from '../lib/rsvp.js';
+
+// Older embedded forms read "closed" + "message" when RSVPs are switched off
+async function getGuestData(name) {
+  const r = await lookup(name);
+  return r.rsvpClosed ? { ...r, closed: true, message: 'RSVPs are now closed. Please reach out to the couple directly.' } : r;
+}
 
 function parseBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;

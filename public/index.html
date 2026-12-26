@@ -626,6 +626,13 @@
     .tagline-band, .deadline-band { background: linear-gradient(120deg, #A7C1E5 0%, #CFDDF2 50%, #A7C1E5 100%) !important; border-color: rgba(118,141,166,0.35) !important; }
     .tagline-text, .tagline-text strong, .deadline-label, .deadline-date { color: #34445B !important; }
     .ff svg { filter: drop-shadow(0 0 1px rgba(94,117,144,0.3)); }
+    /* ===== Premium: accept / decline per person ===== */
+    .toggle-label { min-width: 0; font-size: 11.5px; line-height: 1.25; width: 66px; text-align: left; color: #5E7590; }
+    .guest-field-row.not-attending .toggle-label { color: #8F2A22; }
+    .guest-field-row.not-attending .field-input { text-decoration: line-through; opacity: .6; }
+    .attend-toggle input { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .attend-toggle { position: relative; min-height: 40px; }
+    .attend-toggle input:focus-visible + .toggle-track { outline: 2px solid #3F5068; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -694,196 +701,15 @@
         <div class="guest-section">
           <div class="field-group" style="margin-top:22px;">
             <label class="field-label">Confirm Attendance</label>
-            <p class="guest-hint">Toggle each name below to mark who will be attending.</p>
-            <div id="guestFields">
-              <div class="guest-field-row show" id="guestRow1">
-                <span class="guest-num">i.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest1" class="field-input" placeholder="Primary Guest" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" disabled /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend1" checked onchange="toggleGuestAttendance(1)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel1">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow2">
-                <span class="guest-num">ii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest2" class="field-input" placeholder="Guest 2" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend2" checked onchange="toggleGuestAttendance(2)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel2">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow3">
-                <span class="guest-num">iii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest3" class="field-input" placeholder="Guest 3" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend3" checked onchange="toggleGuestAttendance(3)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel3">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow4">
-                <span class="guest-num">iv.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest4" class="field-input" placeholder="Guest 4" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend4" checked onchange="toggleGuestAttendance(4)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel4">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow5">
-                <span class="guest-num">v.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest5" class="field-input" placeholder="Guest 5" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend5" checked onchange="toggleGuestAttendance(5)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel5">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow6">
-                <span class="guest-num">vi.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest6" class="field-input" placeholder="Guest 6" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend6" checked onchange="toggleGuestAttendance(6)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel6">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow7">
-                <span class="guest-num">vii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest7" class="field-input" placeholder="Guest 7" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend7" checked onchange="toggleGuestAttendance(7)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel7">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow8">
-                <span class="guest-num">viii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest8" class="field-input" placeholder="Guest 8" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend8" checked onchange="toggleGuestAttendance(8)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel8">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow9">
-                <span class="guest-num">ix.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest9" class="field-input" placeholder="Guest 9" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend9" checked onchange="toggleGuestAttendance(9)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel9">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow10">
-                <span class="guest-num">x.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest10" class="field-input" placeholder="Guest 10" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend10" checked onchange="toggleGuestAttendance(10)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel10">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow11">
-                <span class="guest-num">xi.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest11" class="field-input" placeholder="Guest 11" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend11" checked onchange="toggleGuestAttendance(11)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel11">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow12">
-                <span class="guest-num">xii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest12" class="field-input" placeholder="Guest 12" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend12" checked onchange="toggleGuestAttendance(12)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel12">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow13">
-                <span class="guest-num">xiii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest13" class="field-input" placeholder="Guest 13" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend13" checked onchange="toggleGuestAttendance(13)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel13">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow14">
-                <span class="guest-num">xiv.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest14" class="field-input" placeholder="Guest 14" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend14" checked onchange="toggleGuestAttendance(14)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel14">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow15">
-                <span class="guest-num">xv.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest15" class="field-input" placeholder="Guest 15" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend15" checked onchange="toggleGuestAttendance(15)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel15">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow16">
-                <span class="guest-num">xvi.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest16" class="field-input" placeholder="Guest 16" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend16" checked onchange="toggleGuestAttendance(16)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel16">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow17">
-                <span class="guest-num">xvii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest17" class="field-input" placeholder="Guest 17" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend17" checked onchange="toggleGuestAttendance(17)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel17">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow18">
-                <span class="guest-num">xviii.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest18" class="field-input" placeholder="Guest 18" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend18" checked onchange="toggleGuestAttendance(18)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel18">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow19">
-                <span class="guest-num">xix.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest19" class="field-input" placeholder="Guest 19" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend19" checked onchange="toggleGuestAttendance(19)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel19">Attending</span>
-                </label>
-              </div>
-              <div class="guest-field-row" id="guestRow20">
-                <span class="guest-num">xx.</span>
-                <div class="guest-input-wrap"><input type="text" id="guest20" class="field-input" placeholder="Guest 20" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
-                <label class="attend-toggle" title="Toggle attendance">
-                  <input type="checkbox" id="guestAttend20" checked onchange="toggleGuestAttendance(20)" />
-                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                  <span class="toggle-label" id="guestAttendLabel20">Attending</span>
-                </label>
-              </div>
-            </div>
+            <p class="guest-hint" id="guestHint">Toggle each name below to mark who will be attending.</p>
+            <div id="guestFields"></div>
           </div>
         </div>
         <div class="message-group">
           <label class="field-label" for="coupleMessage">Message to the Couple <span class="optional-tag">(optional)</span></label>
-          <textarea id="coupleMessage" class="message-input" maxlength="500"
+          <textarea id="coupleMessage" class="message-input" maxlength="1000"
             placeholder="Share your wishes, a favorite memory, or a few words of love…"></textarea>
-          <div class="message-count"><span id="messageCount">0</span> / 500</div>
+          <div class="message-count"><span id="messageCount">0</span> / 1000</div>
         </div>
         <div class="btn-wrap">
           <button class="btn-submit" id="submitBtn" onclick="submitRSVP()">
@@ -912,7 +738,7 @@
 
   <!-- ══ CONFIRMATION MODAL ══ -->
   <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modalBox">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-label="Thank you">
       <div class="modal-accent"></div>
       <div class="modal-scroll">
         <div class="modal-header">
@@ -927,7 +753,7 @@
           </p>
           <div class="summary-card" id="summaryCard"></div>
           <div class="modal-actions">
-            <button class="btn-modal-close" onclick="closeModal()">Back to RSVP</button>
+            <button type="button" class="btn-modal-close" id="backToRsvpBtn" onclick="closeModal()">Back to RSVP</button>
           </div>
         </div>
       </div>
@@ -935,230 +761,225 @@
   </div>
 
   <script>
-    /* ============================================================
-       Vercel backend bridge — same call style as google.script.run:
-       server.run.withSuccessHandler(fn).withFailureHandler(fn).someFunction(args)
-       Every call is a POST to /api/rpc (see api/rpc.js).
-    ============================================================ */
-    var server = {
-      get run() {
-        var ok = null, fail = null, runner;
-        runner = new Proxy({}, { get: function (_, fnName) {
-          if (fnName === 'withSuccessHandler') return function (f) { ok = f; return runner; };
-          if (fnName === 'withFailureHandler') return function (f) { fail = f; return runner; };
-          return function () {
-            var args = Array.prototype.slice.call(arguments);
-            var headers = { 'Content-Type': 'application/json' };
-            var token = null;
-            try { token = sessionStorage.getItem('rsvpAdminToken'); } catch (e) {}
-            if (token) headers['x-admin-token'] = token;
-            fetch('/api/rpc', { method: 'POST', headers: headers, body: JSON.stringify({ fn: fnName, args: args }) })
-              .then(function (res) {
-                return res.json().catch(function () {
-              return { message: 'The server returned an unexpected response (HTTP ' + res.status + ').' };
-            }).then(function (body) {
-                  if (res.status === 401 && body.authError && window.onAdminAuthExpired) { window.onAdminAuthExpired(body.message); return; }
-                  if (!res.ok) throw new Error(body.message || ('HTTP ' + res.status));
-                  if (ok) ok(body);
-                });
-              })
-              .catch(function (err) { if (fail) fail(err); });
-          };
-        }});
-        return runner;
-      }
-    };
-    
-    var MAX_GUESTS = 20;
-    var currentGuestData = null;
-    var searchTimer = null;
+    /* ================================================================
+       RSVP Form Logic — Premium (Vercel + Neon)
+       · Open mode: the guest types each companion's name
+       · Fixed mode: names were set by the couple and are locked
+       · Joyfully Accepts / Regretfully Declines per person
+       · Optional message to the couple · RSVP open/closed switch
+    ================================================================ */
+    var ACCEPT = 'Joyfully Accepts', DECLINE = 'Regretfully Declines';
+    var ROMAN = ['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii','xix','xx'];
+    var currentGuest = null, debounceTimer = null, MAX_GUESTS = 20;
+    var searchSeq    = 0;       // ignores stale search replies while the guest is still typing
+    var suggestBox   = document.getElementById('suggestBox');
+    var searchInput  = document.getElementById('guestSearch');
+    var statusBar    = document.getElementById('statusBar');
+    var statusText   = document.getElementById('statusText');
+    var rsvpSection  = document.getElementById('rsvpSection');
+    var seatPanel    = document.getElementById('seatPanel');
+    var seatNumber   = document.getElementById('seatNumber');
+    var submitBtn    = document.getElementById('submitBtn');
+    var submitBtnTxt = document.getElementById('submitBtnText');
+    var guestFields  = document.getElementById('guestFields');
+    var guestHint    = document.getElementById('guestHint');
+    var messageBox   = document.getElementById('coupleMessage');
+    var messageCount = document.getElementById('messageCount');
+    function updateCount() { messageCount.textContent = messageBox.value.length; }
+    messageBox.addEventListener('input', updateCount);
+    var READY_MSG    = 'Ready — enter your name above';
 
-    var searchInput = document.getElementById('guestSearch');
-    var statusBar   = document.getElementById('statusBar');
-    var statusText  = document.getElementById('statusText');
-    var seatPanel   = document.getElementById('seatPanel');
-    var seatNumber  = document.getElementById('seatNumber');
-    var suggestBox  = document.getElementById('suggestBox');
-
-    function setStatus(msg, cls) {
-      statusText.textContent = msg;
-      statusBar.className = 'status-bar' + (cls ? ' ' + cls : '');
-    }
+    function setStatus(t, m) {
+      if (t === 'not-found' || t === 'duplicate') t = 'error';
+      statusBar.className = 'status-bar ' + t; statusText.textContent = m; }
 
     function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
         return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
       });
+    }
+
+    /* Vercel + Neon: POST /api/rpc { fn, args } replaces google.script.run */
+    function rpc(fnName) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      return fetch('/api/rpc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fn: fnName, args: args }) })
+        .then(function(res) {
+          return res.json().catch(function() { return null; }).then(function(data) {
+            if (!res.ok) { var e = new Error((data && data.message) || ('HTTP ' + res.status)); e.setup = !!(data && data.setupError); throw e; }
+            return data;
+          });
+        });
     }
 
     /* ---------- "Did you mean" suggestions ---------- */
     function showSuggestions(list) {
       suggestBox.innerHTML = '';
-      list.forEach(function (name) {
+      list.forEach(function(name) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'suggest-btn';
         btn.setAttribute('role', 'listitem');
         btn.innerHTML = '<span class="suggest-name">' + esc(name) + '</span><span class="suggest-go">This is me &rsaquo;</span>';
-        btn.addEventListener('click', function () { pickSuggestion(name); });
+        btn.addEventListener('click', function() { pickSuggestion(name); });
         suggestBox.appendChild(btn);
       });
       suggestBox.classList.add('visible');
     }
-
-    function hideSuggestions() {
-      suggestBox.classList.remove('visible');
-      suggestBox.innerHTML = '';
-    }
-
+    function hideSuggestions() { suggestBox.classList.remove('visible'); suggestBox.innerHTML = ''; }
     function pickSuggestion(name) {
-      clearTimeout(searchTimer);
+      clearTimeout(debounceTimer);
       searchInput.value = name;
-      hideSuggestions();
-      seatPanel.style.display = 'none';
-      currentGuestData = null;
-      setStatus('Opening your invitation…');
-      lookupGuest(name);
+      hideSuggestions(); hideRSVP();
+      setStatus('searching', 'Opening your invitation…');
+      doSearch(name);
     }
 
-    var messageInput = document.getElementById('coupleMessage');
-    messageInput.addEventListener('input', function () {
-      document.getElementById('messageCount').textContent = messageInput.value.length;
-    });
-
-    function resetGuestRows() {
-      for (var i = 2; i <= MAX_GUESTS; i++) {
-        var row = document.getElementById('guestRow' + i);
-        if (row) row.classList.remove('show');
-        var input = document.getElementById('guest' + i);
-        if (input) input.value = '';
-        resetToggle(i);
+    /* ---------- Guest rows ---------- */
+    function buildGuestFields(seat, mode, companions) {
+      var html = '';
+      for (var i = 1; i <= seat; i++) {
+        var isMain = i === 1;
+        var prefill = isMain ? currentGuest.name : (companions[i - 2] || '');
+        var locked = isMain || mode === 'Fixed';   // Fixed = names set by the couple
+        html +=
+          '<div class="guest-field-row show" id="guestRow' + i + '">' +
+            '<span class="guest-num">' + ROMAN[i - 1] + '.</span>' +
+            '<div class="guest-input-wrap"><input type="text" id="guest' + i + '" class="field-input" maxlength="120" value="' + esc(prefill) + '" placeholder="' + (isMain ? 'Main Guest' : 'Guest ' + i + ' full name') + '"' + (locked ? ' disabled' : '') + ' /></div>' +
+            '<label class="attend-toggle" title="Toggle attendance">' +
+              '<input type="checkbox" id="guestAttend' + i + '" checked onchange="toggleGuestAttendance(' + i + ')" />' +
+              '<span class="toggle-track"><span class="toggle-thumb"></span></span>' +
+              '<span class="toggle-label" id="guestAttendLabel' + i + '">' + ACCEPT + '</span>' +
+            '</label>' +
+          '</div>';
       }
-      resetToggle(1);
-    }
-
-    function resetToggle(i) {
-      var cb = document.getElementById('guestAttend' + i);
-      var lbl = document.getElementById('guestAttendLabel' + i);
-      if (cb) cb.checked = true;
-      if (lbl) lbl.textContent = 'Attending';
+      guestFields.innerHTML = html;
+      guestHint.textContent = seat === 1
+        ? 'Toggle below to let us know if you will be attending.'
+        : (mode === 'Fixed'
+            ? 'These names were reserved for your party — toggle who will be attending.'
+            : 'Enter the full name of each guest, and toggle who will be attending.');
     }
 
     function toggleGuestAttendance(i) {
-      var cb = document.getElementById('guestAttend' + i);
+      var cb  = document.getElementById('guestAttend' + i);
+      var row = document.getElementById('guestRow' + i);
       var lbl = document.getElementById('guestAttendLabel' + i);
-      if (cb && lbl) lbl.textContent = cb.checked ? 'Attending' : 'Not Attending';
+      if (!cb || !row) return;
+      if (cb.checked) { row.classList.remove('not-attending'); if (lbl) lbl.textContent = ACCEPT; }
+      else            { row.classList.add('not-attending');    if (lbl) lbl.textContent = DECLINE; }
     }
 
-    searchInput.addEventListener('input', function () {
-      clearTimeout(searchTimer);
-      var name = searchInput.value.trim();
+    function showRSVP(d) {
+      currentGuest = d;
+      seatNumber.textContent = d.seat;
+      buildGuestFields(d.seat, d.mode, d.guests || []);
+      messageBox.value = ''; updateCount();
+      submitBtn.disabled = false;
+      rsvpSection.classList.add('visible');
+      seatPanel.style.display = 'block';
+      seatPanel.classList.remove('open'); void seatPanel.offsetWidth; seatPanel.classList.add('open');
+    }
+
+    function hideRSVP() {
+      rsvpSection.classList.remove('visible');
       seatPanel.style.display = 'none';
-      currentGuestData = null;
-      hideSuggestions();
+      seatPanel.classList.remove('open');
+      currentGuest = null;
+      seatNumber.textContent = '—';
+      guestFields.innerHTML = '';
+      messageBox.value = ''; updateCount();
+      submitBtn.disabled = true;
+    }
 
-      if (!name) { setStatus('Ready — enter your name above'); return; }
+    function lockRsvpClosed() {
+      hideRSVP(); hideSuggestions();
+      searchInput.disabled = true;
+      searchInput.value = '';
+      searchInput.placeholder = 'RSVP is currently closed';
+      setStatus('duplicate', 'RSVP submissions are currently closed. Please reach out to the couple directly.');
+    }
 
-      setStatus('Searching guest list…');
-      searchTimer = setTimeout(function () { lookupGuest(name); }, 500);
+    searchInput.addEventListener('input', function() {
+      var v = this.value.trim(); clearTimeout(debounceTimer); hideRSVP(); hideSuggestions();
+      searchSeq++;
+      if (!v) { setStatus('ready', READY_MSG); return; }
+      setStatus('searching', 'Searching the guest list…');
+      debounceTimer = setTimeout(function() { doSearch(v); }, 450);
     });
 
-    function lookupGuest(name) {
-      server.run
-        .withSuccessHandler(function (res) { onLookupResult(res, name); })
-        .withFailureHandler(function () { setStatus('An error occurred while searching. Please try again.', 'error'); })
-        .getGuestData(name);
+    function doSearch(name) {
+      var mySeq = ++searchSeq;
+      rpc('getGuestData', name)
+        .then(function(res) { if (mySeq === searchSeq) handleGuestResult(res); })
+        .catch(function(err) {
+          if (mySeq !== searchSeq) return;
+          setStatus('not-found', err && err.setup ? 'The RSVP is still being set up. Please try again later.' : 'Could not connect. Please try again.');
+        });
     }
 
-    function onLookupResult(res, typedName) {
-      if (searchInput.value.trim() !== typedName) return; // stale response
+    function handleGuestResult(result) {
       hideSuggestions();
-
-      if (res && res.closed) {
-        setStatus(res.message || 'RSVPs are now closed.', 'error');
+      if (!result) { setStatus('not-found', 'No response from the server. Please try again.'); hideRSVP(); return; }
+      if (result.rsvpClosed) { lockRsvpClosed(); return; }
+      if (!result.found && result.suggestions && result.suggestions.length) {
+        hideRSVP();
+        setStatus('suggest', result.suggestions.length === 1 ? 'Did you mean this name?' : 'Did you mean one of these names?');
+        showSuggestions(result.suggestions);
         return;
       }
-      if (res && !res.found && res.suggestions && res.suggestions.length) {
-        setStatus(res.suggestions.length === 1 ? 'Did you mean this name?' : 'Did you mean one of these names?', 'suggest');
-        showSuggestions(res.suggestions);
+      if (!result.found) {
+        setStatus('not-found', 'Name not found in our guest registry. Please type your first and last name.');
+        hideRSVP();
         return;
       }
-      if (!res || !res.found) {
-        setStatus('We couldn’t find that name — please check the spelling on your invitation.', 'error');
+      if (result.alreadySubmitted) {
+        setStatus('duplicate', 'RSVP already received — thank you, ' + result.name + '!');
+        hideRSVP();
         return;
       }
-      if (res.alreadySubmitted) {
-        setStatus('An RSVP has already been submitted for ' + res.name + '.', 'error');
-        return;
-      }
-
-      currentGuestData = res;
-      setStatus('Invitation found — welcome, ' + res.name + '.', 'found');
-      seatNumber.textContent = res.seat;
-      seatPanel.style.display = 'block';
-      resetGuestRows();
-
-      document.getElementById('guest1').value = res.name;
-      for (var i = 2; i <= res.seat; i++) {
-        var row = document.getElementById('guestRow' + i);
-        if (row) row.classList.add('show');
-      }
+      setStatus('found', 'Invitation found — welcome, ' + result.name + '.');
+      showRSVP(result);
     }
+
+    rpc('getRsvpStatus').then(function(st) { if (st && st.active === false) lockRsvpClosed(); }).catch(function() {});
 
     function submitRSVP() {
-      if (!currentGuestData) return;
-      var btn = document.getElementById('submitBtn');
-      var btnText = document.getElementById('submitBtnText');
-      btn.disabled = true; btn.classList.add('loading'); btnText.textContent = 'Submitting…';
-
+      if (!currentGuest) return;
       var mainCb = document.getElementById('guestAttend1');
-      var mainStatus = (mainCb && mainCb.checked) ? 'Joyfully Accepts' : 'Regretfully Declines';
-
-      var coupleMessage = document.getElementById('coupleMessage').value.trim().slice(0, 500);
       var payload = {
-        action: 'submit',
-        name: currentGuestData.name,
-        mainStatus: mainStatus,
-        totalSeat: currentGuestData.seat,
-        message: coupleMessage
+        name: currentGuest.name,
+        mainStatus: (mainCb && mainCb.checked) ? ACCEPT : DECLINE,
+        message: messageBox.value.trim()
       };
-
-      for (var i = 2; i <= currentGuestData.seat; i++) {
-        var input = document.getElementById('guest' + i);
-        var cb = document.getElementById('guestAttend' + i);
-        var gName = input ? input.value.trim() : '';
-        var gStatus = (cb && cb.checked) ? 'Joyfully Accepts' : 'Regretfully Declines';
-        payload['guest' + i] = gName;
-        payload['status' + i] = gStatus;
+      for (var g = 2; g <= currentGuest.seat; g++) {
+        var inp = document.getElementById('guest' + g);
+        var cb  = document.getElementById('guestAttend' + g);
+        var gName = inp ? inp.value.trim() : '';
+        payload['guest' + g]  = gName;
+        payload['status' + g] = gName ? ((cb && cb.checked) ? ACCEPT : DECLINE) : '';
       }
 
-      var attendingNames = [];
-      if (mainStatus === 'Joyfully Accepts') attendingNames.push(currentGuestData.name);
-      for (var k = 2; k <= currentGuestData.seat; k++) {
-        if (payload['guest' + k] && payload['status' + k] === 'Joyfully Accepts') attendingNames.push(payload['guest' + k]);
-      }
-      var summary = {
-        name: currentGuestData.name,
-        attendance: attendingNames.length ? 'Joyfully Accepts' : 'Regretfully Declines',
-        seatCount: attendingNames.length,
-        guestNames: attendingNames,
-        message: coupleMessage
-      };
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+      submitBtnTxt.textContent = 'Submitting…';
 
-      server.run
-        .withSuccessHandler(function (res) {
-          btn.disabled = false; btn.classList.remove('loading'); btnText.textContent = 'Confirm RSVP';
-          if (res && res.success) {
-            showModal(res.message, summary);
-          } else {
-            setStatus((res && res.message) || 'Submission failed. Please try again.', 'error');
-          }
+      rpc('submitForm', payload)
+        .then(function(res) {
+          resetBtn();
+          if (res && res.success) { showModal(res.message, res.summary); }
+          else if (res && res.rsvpClosed) { lockRsvpClosed(); }
+          else { setStatus('duplicate', res ? res.message : 'Submission failed. Please try again.'); }
         })
-        .withFailureHandler(function () {
-          btn.disabled = false; btn.classList.remove('loading'); btnText.textContent = 'Confirm RSVP';
-          setStatus('An error occurred while submitting. Please try again.', 'error');
-        })
-        .submitForm(payload);
+        .catch(function() {
+          resetBtn();
+          setStatus('not-found', 'Submission error. Please refresh and try again.');
+        });
+    }
+
+    function resetBtn() {
+      submitBtn.disabled = !currentGuest;
+      submitBtn.classList.remove('loading');
+      submitBtnTxt.textContent = 'Confirm RSVP';
     }
 
     function showModal(msg, summary) {
@@ -1176,14 +997,32 @@
         '<div class="summary-row"><span class="summary-label">Guest Name(s)</span>' + namesHtml + '</div>' +
         (summary.message ? '<div class="summary-row"><span class="summary-label">Your Message</span><span class="summary-message">' + esc(summary.message) + '</span></div>' : '');
       document.getElementById('modalOverlay').classList.add('active');
+      setTimeout(function () { var b = document.getElementById('backToRsvpBtn'); if (b) b.focus(); }, 350);
     }
 
-    /* "Back to RSVP" returns guests to a fresh RSVP form */
+    /* "Back to RSVP" — close the modal and return to a fresh RSVP form (no page reload) */
     function closeModal() {
       document.getElementById('modalOverlay').classList.remove('active');
-      setTimeout(function () { window.location.reload(); }, 400);
+      clearTimeout(debounceTimer);
+      searchSeq++;
+      hideSuggestions();
+      hideRSVP();
+      resetBtn();
+      if (!searchInput.disabled) { searchInput.value = ''; setStatus('ready', READY_MSG); }
+      var target = document.querySelector('.card-wrap') || document.body;
+      setTimeout(function () {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!searchInput.disabled) searchInput.focus({ preventScroll: true });
+      }, 300);
     }
-    document.getElementById('modalOverlay').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.getElementById('modalOverlay').classList.contains('active')) closeModal();
+    });
+
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
   </script>
 
 
